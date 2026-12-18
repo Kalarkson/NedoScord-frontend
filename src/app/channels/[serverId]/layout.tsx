@@ -5,7 +5,7 @@ export default function ServerLayout({children, params}: {children: React.ReactN
     <>
       <SecondarySidebar params={params} />
 
-      <main className="col-start-1 md:col-start-3 row-start-1 row-span-2 flex flex-col p-4 overflow-y-auto min-w-0 bg-zinc-800">
+      <main className="col-start-1 md:col-start-3 row-start-1 row-span-2 flex flex-col p-2 overflow-y-auto min-w-0 bg-zinc-800">
         {children}
       </main>
     </>

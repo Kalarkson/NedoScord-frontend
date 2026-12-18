@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getDirectMessages, getServerAndChannels } from "@/data/api";
 
-async function BaseServerContent({ params }: { params: Promise<{ serverId: string }> }) {
+async function ServerContent({ params }: { params: Promise<{ serverId: string }> }) {
   const { serverId } = await params;
   const decodedId = decodeURIComponent(serverId);
 
@@ -17,7 +17,7 @@ async function BaseServerContent({ params }: { params: Promise<{ serverId: strin
 
     return (
       <div className="flex-1 w-full flex flex-col items-center justify-center text-center gap-2 text-zinc-200">
-        <MessageSquare className="size-16 text-red-500" />
+        <MessageSquare className="size-16 text-zinc-500" />
         <div className="text-lg font-medium">У вас пока нет личных сообщений</div>
         <p className="text-sm text-zinc-400">Найдите друзей, чтобы начать общение</p>
       </div>
@@ -36,7 +36,6 @@ async function BaseServerContent({ params }: { params: Promise<{ serverId: strin
   }
 
   const firstChannel = server.channels[0];
-  
   if (firstChannel) {
     redirect(`/channels/${server.id}/${firstChannel.id}`);
   }
@@ -52,10 +51,16 @@ async function BaseServerContent({ params }: { params: Promise<{ serverId: strin
   );
 }
 
-export default function BaseServerContentPage({params}: {params: Promise<{ serverId: string }>}) {
+export function BaseServerContent({params}: {params: Promise<{ serverId: string }>}) {
   return (
-    <Suspense fallback={<div className="flex-1 flex items-center justify-center text-zinc-400">Загрузка...</div>}>
-      <BaseServerContent params={params} />
+    <Suspense
+      fallback={
+        <div className="flex-1 flex items-center justify-center text-zinc-400">
+          Загрузка...
+        </div>
+      }
+    >
+      <ServerContent params={params} />
     </Suspense>
   );
 }
