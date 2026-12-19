@@ -1,11 +1,14 @@
-import {CURRENT_USER_ID, getChannelMessages, getServerAndChannels, getUsersMap} from "@/data/api";
+import { getCurrentUser, getUsersMap } from "@/services/auth.service";
+import { getChannelMessages } from "@/services/channels.service";
+import { getServerAndChannels } from "@/services/guilds.service";
 import { ChatBox } from "./chat";
 
 export async function ServerChannelChat({serverId, channelId}: {serverId: string; channelId: string}) {
-  const [messages, server, usersMap] = await Promise.all([
-    getChannelMessages(serverId, channelId),
+  const [messages, server, usersMap, currentUser] = await Promise.all([
+    getChannelMessages(channelId),
     getServerAndChannels(serverId),
     getUsersMap(),
+    getCurrentUser(),
   ]);
 
   const channel = server?.channels.find((c) => c.id === channelId);
@@ -19,7 +22,7 @@ export async function ServerChannelChat({serverId, channelId}: {serverId: string
 
       <ChatBox
         channelId={channelId}
-        currentUserId={CURRENT_USER_ID}
+        currentUserId={currentUser.id}
         initialMessages={messages}
         usersMap={usersMap}
         placeholder={`Написать в #${title}...`}

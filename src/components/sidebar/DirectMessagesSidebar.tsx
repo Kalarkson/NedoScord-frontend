@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getDirectMessages } from "@/data/api";
+import { getDirectMessages } from "@/services/channels.service";
 
 export async function DirectMessagesSidebar() {
   const dms = await getDirectMessages();
@@ -18,7 +18,7 @@ export async function DirectMessagesSidebar() {
           href={`/channels/@me/${dm.id}`}
           className="w-[calc(100%-8px)] h-7 bg-blue-500 hover:bg-blue-400 rounded-lg px-2 flex items-center shrink-0 transition"
         >
-          {dm.userName}
+          {dm.name || dm.id}
         </Link>
       ))}
     </>

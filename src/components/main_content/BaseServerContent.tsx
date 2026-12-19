@@ -1,7 +1,8 @@
 import { Bug, Hash, MessageSquare } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { getDirectMessages, getServerAndChannels } from "@/data/api";
+import { getDirectMessages } from "@/services/channels.service";
+import { getServerAndChannels } from "@/services/guilds.service";
 
 async function ServerContent({ params }: { params: Promise<{ serverId: string }> }) {
   const { serverId } = await params;
@@ -51,7 +52,7 @@ async function ServerContent({ params }: { params: Promise<{ serverId: string }>
   );
 }
 
-export function BaseServerContent({params}: {params: Promise<{ serverId: string }>}) {
+export function BaseServerContent({ params }: { params: Promise<{ serverId: string }> }) {
   return (
     <Suspense
       fallback={

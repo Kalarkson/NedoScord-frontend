@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getServersList } from "@/data/api";
+import { getServersList } from "@/services/guilds.service";
 
 async function ServersSidebarContent() {
   const servers = await getServersList();

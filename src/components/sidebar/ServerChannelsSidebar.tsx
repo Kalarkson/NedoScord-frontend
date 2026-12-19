@@ -1,6 +1,6 @@
 import { Bug } from "lucide-react";
 import Link from "next/link";
-import { getServerAndChannels } from "@/data/api";
+import { getServerAndChannels } from "@/services/guilds.service";
 
 export async function ServerChannelsSidebar({ serverId }: { serverId: string }) {
   const server = await getServerAndChannels(serverId);
